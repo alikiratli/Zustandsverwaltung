@@ -1,0 +1,47 @@
+@model Zustandsverwaltung.Models.SucheViewModel
+
+@{
+    ViewData["Title"] = "Stadt Suche";
+}
+
+<h2>Suchergebnisse für: "@Model.Suchbegriff"</h2>
+
+@if (Model.Ergebnisse != null && Model.Ergebnisse.Any())
+{
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Stadt</th>
+                <th>Bundesland</th>
+                <th>Bewertung</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var stadt in Model.Ergebnisse)
+            {
+                <tr>
+                    <td>
+                        <a href="@Url.Action("Details", "Home", new { id = stadt.StadtId })">@stadt.StadtName</a>
+                    </td>
+                    <td>@stadt.BundeslandName</td>
+                    <td>@stadt.DurchschnittsBewertung</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+else
+{
+    <p>Keine Städte gefunden.</p>
+}
+
+@if (Model.LetzteSuchbegriffe != null && Model.LetzteSuchbegriffe.Any())
+{
+    <h5>Son 5 aramanız:</h5>
+    <ul>
+        @foreach (var such in Model.LetzteSuchbegriffe)
+        {
+            <li>@such</li>
+        }
+    </ul>
+}

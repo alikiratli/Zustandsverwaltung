@@ -1,0 +1,76 @@
+@model Zustandsverwaltung.Models.StadtDetailViewModel
+
+@{
+    ViewData["Title"] = "Stadt Details";
+}
+
+<div class="container">
+    <div class="mb-4">
+        <a href="@Url.Action("Index", "Home")" class="btn btn-secondary">
+            <i class="fas fa-arrow-left"></i> Zurück zur Übersicht
+        </a>
+    </div>
+
+    <div class="card mb-4">
+        <div class="card-body">
+            <h2 class="card-title">@Model.StadtName</h2>
+            <p class="card-text">
+                <strong>Bundesland:</strong> @Model.BundeslandName
+            </p>
+            <div class="d-flex align-items-center">
+                <strong class="me-2">Durchschnittsbewertung:</strong>
+                @for (int i = 0; i < Math.Round(Model.DurchschnittsBewertung); i++)
+                {
+                    <i class="fas fa-star text-warning"></i>
+                }
+                <span class="ms-1">(@Model.DurchschnittsBewertung.ToString("F1"))</span>
+            </div>
+        </div>
+    </div>
+
+    <h3 class="mb-3">Attraktionen</h3>
+    @if (Model.Attraktionen != null && Model.Attraktionen.Any())
+    {
+        <div class="table-responsive">
+            <table class="table table-striped table-hover">
+                <thead class="table-dark">
+                    <tr>
+                        <th scope="col">Name</th>
+                        <th scope="col">Anschrift</th>
+                        <th scope="col">Bewertung</th>
+                        <th scope="col">URL</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var attr in Model.Attraktionen)
+                    {
+                        <tr>
+                            <td>@attr.Name</td>
+                            <td>@attr.Anschrift</td>
+                            <td>
+                                @for (int i = 0; i < attr.Bewertung; i++)
+                                {
+                                    <i class="fas fa-star text-warning"></i>
+                                }
+                            </td>
+                            <td>
+                                @if (!string.IsNullOrEmpty(attr.Url))
+                                {
+                                    <a href="@attr.Url" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline-primary">
+                                        <i class="fas fa-external-link-alt"></i> Webseite
+                                    </a>
+                                }
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+    else
+    {
+        <div class="alert alert-info">
+            <i class="fas fa-info-circle"></i> Keine Attraktionen für diese Stadt vorhanden.
+        </div>
+    }
+</div>

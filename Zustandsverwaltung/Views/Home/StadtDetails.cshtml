@@ -1,0 +1,43 @@
+﻿@model Zustandsverwaltung.Models.StadtDetailViewModel
+
+@{
+    ViewData["Title"] = "Stadt Details";
+}
+
+<h2>@Model.StadtName</h2>
+<p><strong>Bundesland:</strong> @Model.BundeslandName</p>
+
+<h3>Attraktionen</h3>
+@if (Model.Attraktionen != null && Model.Attraktionen.Count > 0)
+{
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Anschrift</th>
+                <th>Bewertung</th>
+                <th>URL</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var attr in Model.Attraktionen)
+            {
+                <tr>
+                    <td>@attr.Name</td>
+                    <td>@attr.Anschrift</td>
+                    <td>@attr.Bewertung</td>
+                    <td>
+                        @if (!string.IsNullOrEmpty(attr.Url))
+                        {
+                            <a href="@attr.Url" target="_blank">Webseite</a>
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+else
+{
+    <p>Keine Attraktionen für diese Stadt vorhanden.</p>
+}
